@@ -1,5 +1,30 @@
 # Zelos
 
+<table>
+  <tr>
+    <td align="center">
+      <img width="600" alt="Login" src="https://github.com/user-attachments/assets/635ce06b-0685-4b86-a15d-dcca52e683c7" /><br>
+      Login e Acesso
+    </td>
+    <td align="center">
+      <img width="600" alt="Chamados" src="https://github.com/user-attachments/assets/809576f0-96bf-494b-b11c-31f8f87b36ec" /><br>
+      Página de Usuario
+    </td>
+  </tr>
+
+  <tr>
+    <td align="center">
+      <img width="600" alt="Chat" src="https://github.com/user-attachments/assets/d8bdd83a-79ac-47a2-b0c6-73ae055081af" /><br>
+      Página de Técnico
+    </td>
+    <td align="center">
+      <img width="600" alt="Relatórios" src="https://github.com/user-attachments/assets/b6dc9308-cb2c-4821-a20e-9715c66093ae" /><br>
+      Página do Admin
+    </td>
+  </tr>
+</table>
+
+
 ## Sistema de Chamados - Escola SENAI Armando de Arruda Pereira
 
 Este é um projeto de **sistema de chamados** para a **Escola SENAI Armando de Arruda Pereira**, desenvolvido para gerenciar solicitações de manutenção, apoio técnico e outros serviços para itens identificados pelo número de patrimônio da escola. O sistema foi construído com **Next.js**, **Node.js** e **MySQL**.
@@ -17,7 +42,13 @@ Este é um projeto de **sistema de chamados** para a **Escola SENAI Armando de A
 
 ## Sobre o Projeto
 
-Este sistema permite que os usuários registrem chamados de manutenção e outros serviços para itens da escola, utilizando o **número de patrimônio** como identificador dos itens. Ele permite que os técnicos acompanhem o progresso dos chamados, façam apontamentos sobre o status das manutenções e gerenciem o histórico de serviços realizados.
+O Zelos é um sistema de gerenciamento de chamados desenvolvido para permitir que qualquer funcionário do SENAI possa abrir solicitações relacionadas a equipamentos, como pedidos de manutenção, suporte técnico ou relato de problemas. O objetivo é facilitar o controle e acompanhamento dessas demandas de forma organizada e eficiente.
+
+O sistema conta com um chat integrado que permite a comunicação direta entre o técnico responsável e o solicitante durante todo o atendimento do chamado, tornando o processo mais rápido e transparente.
+
+Após a finalização de um chamado, é possível gerar um relatório detalhado contendo todas as alterações, manutenções e procedimentos realizados no equipamento, garantindo um histórico completo das intervenções.
+
+A aplicação é dividida em três principais perfis de usuários: usuários comuns, responsáveis pela abertura e acompanhamento dos chamados; técnicos, responsáveis pelo atendimento e resolução dos problemas; e administradores, que possuem controle total do sistema, incluindo gestão de usuários e supervisão geral dos chamados.
 
 ### Funcionalidades Principais:
 
@@ -61,12 +92,23 @@ cd backend
 npm install
 cd ..
 ```
+### 3. Configuração do Arquivo .env
 
-### 3. Configuração do Banco de Dados
+Crie um arquivo chamado .env na pasta do backend e adicione as configurações do banco de dados conforme o exemplo abaixo:
 
-Crie um banco de dados MySQL com o nome de sua escolha, por exemplo, `zelos`. Crie as credenciais de acesso e as teste.
+```bash
+HOST=localhost
+USER=root
+PASSWORD=Sen@i123
+DATABASE=zelos
+```
 
-### 4. Iniciar o servidor
+### 4. Configuração do Banco de Dados
+
+Para configurar o banco de dados, crie um banco MySQL com o nome de sua preferência (exemplo: `zelos`) e, em seguida, importe o arquivo `inportaçãoBancoZelos.sql`, localizado na pasta `bd` do projeto.
+Esse arquivo contém toda a estrutura necessária do banco de dados para a execução da aplicação.
+
+### 5. Iniciar o servidor FrontEnd
 
 Inicie o servidor de desenvolvimento do Next.js:
 
@@ -75,21 +117,48 @@ cd frontend
 npm run dev
 ```
 
-Agora, o sistema estará rodando em `http://localhost:3000`.
+O frontend estará rodando na porta `http://localhost:3000`.
+
+### 6. Iniciar o servidor Backend
+
+Inicie o servidor do backend :
+
+```bash
+cd backend
+node --watch app.js
+```
+
+O backend estará rodando na porta `http://localhost:8080`.
 
 ## Estrutura de Diretórios
 
 A estrutura de diretórios do projeto segue a organização padrão do Next.js, com algumas adições para o backend:
 
 ```
-/public              # Arquivos públicos estáticos
-/app               # Páginas do frontend (Next.js)
-  /usuario               # paginas do usuário comum
-  /admin               # paginas do administrador
-  /tecnico               # paginas do tecnico
-/components          # Componentes reutilizáveis da UI
-/utils               # Funções utilitárias
+/frontend            # Estrutura principal do backend
+  /public            # Arquivos públicos estáticos
+  /app               # Páginas do frontend (Next.js)
+      /usuario       # paginas do usuário comum
+      /admin         # paginas do administrador
+      /tecnico       # paginas do tecnico
+  /components        # Componentes reutilizáveis da UI
+  /utils             # Funções utilitárias
 ```
+```
+/backend                # Estrutura principal do backend
+  /src
+    /controllers        # Controladores das rotas
+    /routes             # Definição das rotas da API
+    /models             # Modelos e consultas do banco
+    /middlewares        # Middlewares da aplicação
+    /config             # Configurações do sistema e banco
+    /utils              # Funções auxiliares
+  /uploads              # Arquivos enviados pelos usuários
+  server.js             # Arquivo principal do servidor
+  .env                  # Variáveis de ambiente
+```
+
+
 
 ## Banco de Dados
 
@@ -118,6 +187,14 @@ O backend já está integrado com o AD. Autenticação de usuário é feita via 
 
 Este endpoint só funciona via rede cabeada ou wifi B07. Caso precise implementar funcionalidades no endpoint de autenticação, evite remover ou alterar o código existente. Caso o faça, teste e valide.
 
+## Desenvolvedores
+
+- [Giovanni Benedetti](https://github.com/GiovanniBBenedetti)
+- [Davi de Souza Leocadio Ramos](https://github.com/DaviLeocadio)
+- Arthur Buscarino Benedetti
+- [Bruno Pezzolato Holossi](https://github.com/brpezzolato)
+- [Fabio Henrique Pacheco](https://github.com/pachec0js)
+
 ## Licença
 
-Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
+Este projeto foi desenvolvido para fins educacionais
